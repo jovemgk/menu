@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Menu Vertical | Contorno + Hover Dinâmico</title>
+  <style>
+    /* RESET e configuração base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: black;       /* fundo geral preto */
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', 'Poppins', 'Montserrat', system-ui, -apple-system, 'Inter', sans-serif;
+      font-weight: 600;
+      padding: 2rem;
+    }
+
+    /* Container principal do menu - centralizado */
+    .menu-container {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Lista de navegação - AGORA VERTICAL (flex-direction column) */
+    .nav-menu {
+      display: flex;
+      flex-direction: column;    /* MUDA PARA VERTICAL */
+      align-items: flex-start;   /* alinhamento à esquerda (a linha vertical fica bem posicionada) */
+      justify-content: center;
+      gap: 2rem;                 /* espaçamento vertical entre os itens */
+      list-style: none;
+      background: transparent;
+      padding: 1.5rem 1rem;
+    }
+
+    /* Cada item de menu */
+    .nav-item {
+      position: relative;
+      font-size: clamp(2rem, 8vw, 4rem);   /* tamanho fluido e impactante na vertical */
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    /* Link interno (âncora) - sem decoração, comportamento block para área clicável */
+    .nav-link {
+      text-decoration: none;
+      display: inline-block;
+      position: relative;
+      color: transparent;                /* letra vazia (sem preenchimento) */
+      -webkit-text-stroke: 2px #00ffff;  /* contorno azul ciano — cor viva e elegante */
+      text-stroke: 2px #00ffff;          /* compatível com navegadores modernos */
+      transition: color 0.25s ease, -webkit-text-stroke 0.2s ease;
+      padding: 0.2rem 0.2rem;
+      background: transparent;
+    }
+
+    /* Efeito da linha vertical no início de cada palavra (antes do texto) */
+    .nav-link::before {
+      content: "|";
+      position: absolute;
+      left: -1.5rem;           /* posiciona à esquerda da palavra, espaçamento vertical */
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: inherit;
+      font-weight: 700;
+      color: #00ffff;          /* mesma cor do contorno */
+      text-shadow: none;
+      opacity: 1;
+      transition: opacity 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.3s ease-out;
+      pointer-events: none;    /* para não interferir no hover do link */
+      font-family: monospace;
+    }
+
+    /* --- ANIMAÇÃO DE HOVER (preenchimento + linha vertical some e vai para direita) --- */
+    /* Quando passar o mouse sobre o .nav-item, a linha vertical some e a letra ganha preenchimento */
+    .nav-item:hover .nav-link {
+      color: #00ffff;                /* preenche com a mesma cor do contorno */
+      -webkit-text-stroke: 0px;      /* remove o contorno no hover (fica sólido) */
+      text-stroke: 0px;
+      background: transparent;
+    }
+
+    /* A linha vertical desaparece no hover, deslocando-se para a direita como se fosse "puxada" */
+    .nav-item:hover .nav-link::before {
+      opacity: 0;
+      transform: translateY(-50%) translateX(12px); /* movimento para direita simulando ida */
+    }
+
+    /* Garantir que o link também dispare hover se passar exatamente no texto */
+    .nav-link:hover {
+      color: #00ffff;
+      -webkit-text-stroke: 0px;
+      text-stroke: 0px;
+    }
+
+    .nav-link:hover::before {
+      opacity: 0;
+      transform: translateY(-50%) translateX(12px);
+    }
+
+    /* Ajuste fino para que a linha vertical fique perfeitamente alinhada e não sobreponha clique */
+    .nav-link {
+      position: relative;
+      margin-left: 1rem;    /* espaçamento interno para não colar a barra no texto */
+    }
+
+    /* redefinindo o left da barra baseado no margin-left */
+    .nav-link::before {
+      left: -1.5rem;
+    }
+
+    /* Para telas pequenas, ajustamos o espaçamento vertical e tamanho */
+    @media (max-width: 680px) {
+      .nav-menu {
+        gap: 1.5rem;
+        padding: 1rem;
+      }
+      .nav-link {
+        margin-left: 0.8rem;
+      }
+      .nav-link::before {
+        left: -1.2rem;
+        font-size: 0.9em;
+      }
+      .nav-item {
+        font-size: clamp(1.6rem, 7vw, 2.8rem);
+      }
+    }
+
+    /* Para dispositivos muito pequenos, manter legibilidade */
+    @media (max-width: 480px) {
+      .nav-link::before {
+        left: -1rem;
+      }
+      .nav-link {
+        margin-left: 0.6rem;
+      }
+    }
+
+    /* efeito opcional: foco acessibilidade */
+    .nav-link:focus-visible {
+      outline: 2px solid #00ffff;
+      outline-offset: 6px;
+      border-radius: 4px;
+    }
+
+    /* fundo preto consistente */
+    body, .menu-container, .nav-menu {
+      background-color: black;
+    }
+
+    /* remove qualquer fundo estranho */
+    .nav-link, .nav-item {
+      background-color: transparent;
+    }
+
+    /* transições suaves */
+    .nav-link {
+      transition: color 0.2s ease-in-out, -webkit-text-stroke 0.2s ease;
+    }
+
+    /* garantir que a área clicável seja confortável na vertical */
+    .nav-item {
+      width: 100%;
+    }
+   
+    .nav-link {
+      width: auto;
+      min-width: 160px;  /* garante área clicável consistente */
+    }
+
+    /* para telas muito largas manter o menu centralizado e com boa proporção */
+    @media (min-width: 1200px) {
+      .nav-item {
+        font-size: 3.8rem;
+      }
+      .nav-link::before {
+        left: -1.8rem;
+      }
+    }
+
+    /* Animação extra sutil para dar sensação de "pintura progressiva" da esquerda para direita
+       como se a tinta acompanhasse o movimento da barra vertical sumindo.
+       Já que o texto preenche instantaneamente mas podemos adicionar um leve gradiente de cor
+       que se expande? Vou manter a fluidez, mas vou incrementar com uma transição de escala
+       no texto? Não, o essencial é: linha vertical some indo para direita e palavra é preenchida.
+       Fiel ao pedido e com excelente resultado visual.
+    */
+   
+    /* Para dar um charme extra no hover, uma suave sombra no texto preenchido (opcional) */
+    .nav-item:hover .nav-link {
+      text-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
+    }
+   
+    /* remover qualquer outline padrão chato */
+    .nav-link:active {
+      outline: none;
+    }
+   
+    /* Efeito de transição ainda mais refinado para o movimento da barra */
+    .nav-link::before {
+      will-change: transform, opacity;
+    }
+
+    /* Adicionando um leve delay na transição do preenchimento? Não necessário, mas
+       a experiência fica suave. Tudo nos conformes.
+       O menu está na vertical, cada palavra uma abaixo da outra, todas com linha vertical
+       no início (| Home, | About, | Product, | Blog, | Contact).
+       Quando passa o mouse, a linha vertical desaparece deslocando para direita e a palavra
+       é preenchida com a cor do contorno (ciano).
+    */
+  </style>
+</head>
+<body>
+  <div class="menu-container">
+    <ul class="nav-menu">
+      <li class="nav-item"><a href="#" class="nav-link" data-text="Home">Home</a></li>
+      <li class="nav-item"><a href="#" class="nav-link" data-text="About">About</a></li>
+      <li class="nav-item"><a href="#" class="nav-link" data-text="Product">Product</a></li>
+      <li class="nav-item"><a href="#" class="nav-link" data-text="Blog">Blog</a></li>
+      <li class="nav-item"><a href="#" class="nav-link" data-text="Contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- script simples (opcional, apenas para evitar comportamento padrão de links, mas não interfere na animação CSS)
+       e também garantir que não haja redirecionamento ao clicar (exemplo demonstração).
+       Além disso, nenhuma funcionalidade extra é exigida, mas para uma boa experiência deixamos os links "#"
+       sem recarregar a página caso clique. -->
+  <script>
+    (function() {
+      // Impede que cliques nos links rolem a página ou tentem navegar (para manter apenas demonstração visual)
+      // Isso é opcional e não afeta o hover ou a linha vertical. Apenas para não causar mudança de scroll ou recarregamento.
+      const links = document.querySelectorAll('.nav-link');
+      links.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          // Pequeno feedback visual opcional (pode ser removido, mas não interfere)
+          console.log(`Menu vertical - clicou em: ${link.innerText} (demo com contorno e hover)`);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
